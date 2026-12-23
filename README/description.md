@@ -5,17 +5,12 @@ logo:
     width: 300
 ---
 
-![Code Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
-
-
-Package errpath provides utilities for creating and managing detailed error paths.
-It allows users to construct error messages that include the full path to the error,
-which can be particularly useful when traversing complex data structures such as JSON
-or YAML files.
+Package errpath builds error messages that say where in a data structure the problem is.
+It is for Go code that checks nested data, such as a JSON or YAML file: each level adds its
+own step, and the message shows the whole path.
 
 Example for an error in an OpenAPI: `components.schemas["Pet"].allOf[0]: invalid schema`
 
-The package defines several error types that can be used to represent different kinds
-of errors, such as missing required values, invalid values, and errors occurring at
-specific fields, indices, or keys within a data structure. These error types implement
-a chaining mechanism that builds a detailed error path.
+Its error types stand for a step of the path (a field, an index or a key) or for what is
+wrong at its end (a required value is missing, or a value is invalid). Any other error can
+stand at the end too.

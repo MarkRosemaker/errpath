@@ -28,6 +28,26 @@ func TestErrInvalid_bool(t *testing.T) {
 	}
 }
 
+func TestErrInvalid_nil(t *testing.T) {
+	err := &errpath.ErrInvalid[any]{}
+	if want := `a value is invalid`; err.Error() != want {
+		t.Fatalf("want: %s, got: %v", want, err)
+	}
+
+	err.Enum = []any{nil, "a"}
+	if want := `a value is invalid, must be one of: <nil>, "a"`; err.Error() != want {
+		t.Fatalf("want: %s, got: %v", want, err)
+	}
+}
+
+// An empty string that is allowed is listed as such.
+func TestErrInvalid_string(t *testing.T) {
+	err := &errpath.ErrInvalid[string]{Value: "z", Enum: []string{"", "a"}}
+	if want := `a value ("z") is invalid, must be one of: "", "a"`; err.Error() != want {
+		t.Fatalf("want: %s, got: %v", want, err)
+	}
+}
+
 func TestErrInvalid_int(t *testing.T) {
 	type num int
 

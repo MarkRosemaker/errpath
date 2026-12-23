@@ -36,6 +36,25 @@ func TestPath(t *testing.T) {
 	}
 }
 
+// Errors joined inside joined errors each have a line of their own, none twice.
+func TestPath_nestedJoin(t *testing.T) {
+	required := func(field string) error {
+		return &errpath.ErrField{Field: field, Err: &errpath.ErrRequired{}}
+	}
+
+	err := &errpath.ErrField{Field: "foo", Err: errors.Join(
+		required("a"),
+		&errpath.ErrField{Field: "bar", Err: errors.Join(required("b"), required("c"))},
+		required("d"),
+	)}
+	if want := `foo.a is required
+foo.bar.b is required
+foo.bar.c is required
+foo.d is required`; err.Error() != want {
+		t.Fatalf("want: %s, got: %s", want, err.Error())
+	}
+}
+
 func TestPath_join(t *testing.T) {
 	err := &errpath.ErrField{
 		Field: "foo",
