@@ -13,12 +13,13 @@ Signals that a required value is missing.
 ### ErrInvalid
 
 Signals that a value is invalid. You can optionally provide valid values and an explanatory message.
+The message shows the value, unless it is nil or empty.
 
 ```go
 	err := &errpath.ErrInvalid[string]{
 	    Value:   "invalid_value",
 	    Enum:    []string{"valid1", "valid2"},
-	    Message: "must be one of the valid values",
+	    Message: "not supported",
 	}
 ```
 
@@ -86,5 +87,5 @@ Errors can be nested to form detailed error paths. For example:
 This will produce an error message like:
 
 ```
-	foo.bar["baz"].qux[3].quux ("corge") is invalid
+foo.bar["baz"].qux[3].quux ("corge") is invalid
 ```
